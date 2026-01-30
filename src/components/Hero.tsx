@@ -1,0 +1,90 @@
+import React, { useState, useEffect } from 'react';
+import { CheckCircle2, Zap, Layout, Users } from 'lucide-react';
+
+// 1. DEFINE IMAGES FOR THE SLIDESHOW
+const heroImages = [
+  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80", 
+  "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80", 
+  "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"  
+];
+
+const Hero: React.FC = () => {
+  // 2. STATE TO TRACK CURRENT IMAGE
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // 3. TIMER LOGIC (Change image every 4 seconds)
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="relative overflow-hidden bg-brand-cream pt-10 pb-20 sm:pt-16 sm:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-16 items-center">
+          
+          {/* Left Column: Text */}
+          <div className="lg:col-span-6 text-center lg:text-left z-10 relative">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-brand-blue text-xs font-bold uppercase tracking-wider mb-6 animate-fade-in-up">
+              <span className="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
+              New Cohort Starting Fall 2026
+            </div>
+
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-6">
+              Build your <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-cyan-500">Profile</span>,<br className="hidden lg:block"/>
+              not just a Resume.
+            </h1>
+            
+            <p className="mt-4 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Digital Engineering & Automation Pathway. A program designed to make students 
+              industry-relevant through <span className="text-slate-900 font-semibold underline decoration-brand-yellow decoration-2 underline-offset-2">real projects</span>, mentorship, and portfolio-driven growth.
+            </p>
+          
+            <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <button className="px-8 py-4 rounded-2xl bg-brand-red text-white font-bold text-lg shadow-xl shadow-brand-red/20 hover:bg-red-600 hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
+                Start Your Journey
+              </button>
+            </div>
+
+            <div className="mt-8 flex items-center justify-center lg:justify-start gap-6 text-sm text-slate-500 font-medium">
+                <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-brand-blue" />
+                    <span>Verified Certs</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-brand-blue" />
+                    <span>Live Mentors</span>
+                </div>
+            </div>
+          </div>
+
+          {/* Right Column: Visual */}
+          <div className="lg:col-span-6 mt-16 lg:mt-0 relative">
+             {/* Abstract Shapes */}
+             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-brand-yellow/10 rounded-full blur-3xl"></div>
+             <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-brand-blue/10 rounded-full blur-3xl"></div>
+
+             <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white transform rotate-2 hover:rotate-0 transition-transform duration-500 aspect-[4/3]">
+                {/* 
+                    UPDATED IMAGE TAG 
+                    - Uses currentImageIndex to swap images
+                    - Added transition classes for smoothness
+                */}
+                <img 
+                    src={heroImages[currentImageIndex]} 
+                    alt="Students collaborating on robotics" 
+                    className="w-full h-full object-cover transition-opacity duration-500"
+                />
+             </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+};
+
+export default Hero;
